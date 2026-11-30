@@ -2,14 +2,14 @@ import { Component, computed, effect, ElementRef, inject, OnDestroy, signal, vie
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { Icono } from '../../shared/icono/icono';
-import { type ActividadAgenda } from './datos';
+import { PLANTILLAS, type ActividadAgenda, type ConfigTaller } from './datos';
 import { BancoDinamicas } from './herramientas/banco-dinamicas';
 import { Grupos } from './herramientas/grupos';
 import { Marcador } from './herramientas/marcador';
 import { Ruleta } from './herramientas/ruleta';
 import { Temporizador } from './herramientas/temporizador';
 import { crearQr } from './qr';
-import { SalaTallerEstado } from './sala-taller.estado';
+import { lineas, SalaTallerEstado } from './sala-taller.estado';
 
 type EstadoActividad = 'hecho' | 'ahora' | 'pendiente';
 
@@ -31,6 +31,15 @@ export class SalaTallerPage implements OnDestroy {
   protected readonly auth = inject(AuthService);
   protected readonly config = this.estado.config;
   protected readonly proximamente = PROXIMAMENTE;
+  protected readonly plantillas = PLANTILLAS;
+
+  /** Enlaces del día ("Texto | https://…"); solo se muestran los que tienen una dirección válida. */
+  protected readonly enlacesDia = computed(() =>
+    lineas(this.config().enlaces).flatMap((linea) => {
+      const [texto, url] = linea.includes('|') ? linea.split('|').map((p) => p.trim()) : [linea, linea];
+      return /^https?:\/\/\S+\.\S+/.test(url) ? [{ texto: texto || url, url }] : [];
+    }),
+  );
 
   private readonly sala = viewChild.required<ElementRef<HTMLElement>>('sala');
   private readonly dialogoQr = viewChild.required<ElementRef<HTMLDialogElement>>('dialogoQr');
@@ -73,7 +82,7 @@ export class SalaTallerPage implements OnDestroy {
     });
   }
 
-  protected cambiar(campo: 'tema' | 'dirigido' | 'enlace' | 'participantes' | 'preguntas', evento: Event): void {
+  protected cambiar(campo: 'tema' | 'dirigido' | 'enlace' | 'participantes' | 'preguntas' | 'enlaces', evento: Event): void {
     this.estado.cambiar(campo, (evento.target as HTMLInputElement | HTMLTextAreaElement).value);
   }
 
@@ -99,6 +108,12 @@ export class SalaTallerPage implements OnDestroy {
   protected volverAlEjemplo(): void {
     if (confirm('¿Volver a los datos de ejemplo? Se borran el tema, la agenda, los nombres, los grupos y el marcador.')) {
       this.estado.volverAlEjemplo();
+    }
+  }
+
+  protected cargarPlantilla(plantilla: { nombre: string; config: ConfigTaller }): void {
+    if (confirm(`¿Cargar "${plantilla.nombre}"? Se reemplazan el tema, la agenda, los nombres, los enlaces, los grupos y el marcador.`)) {
+      this.estado.cargar(plantilla.config);
     }
   }
 

@@ -48,7 +48,12 @@ export class SalaTallerEstado {
   }
 
   volverAlEjemplo(): void {
-    this.config.set(copia(CONFIG_EJEMPLO));
+    this.cargar(CONFIG_EJEMPLO);
+  }
+
+  /** Reemplaza todo por una agenda lista (o el ejemplo) y vacía los grupos y el marcador. */
+  cargar(config: ConfigTaller): void {
+    this.config.set(copia(config));
     this.grupos.set(EQUIPOS.map(() => []));
     this.puntos.set(EQUIPOS.map(() => 0));
   }

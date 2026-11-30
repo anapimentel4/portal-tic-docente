@@ -23,6 +23,8 @@ export interface ConfigTaller {
   participantes: string;
   /** Una pregunta por línea, para la ruleta. */
   preguntas: string;
+  /** Enlaces del día, uno por línea: "Texto | https://…". */
+  enlaces: string;
 }
 
 export const CONFIG_EJEMPLO: ConfigTaller = {
@@ -46,7 +48,50 @@ export const CONFIG_EJEMPLO: ConfigTaller = {
     'Name three classroom commands in English.',
     'What will you try in your class tomorrow?',
   ].join('\n'),
+  enlaces: '',
 };
+
+/**
+ * Agendas listas para cargar con un botón en "Configurar el taller".
+ * Día 1 tomado de la "Agenda Jornada Formativa de Verano 2026 · Inglés · Proyecto GOAL" (MINERD).
+ */
+export const PLANTILLAS: { nombre: string; config: ConfigTaller }[] = [
+  {
+    nombre: 'GOAL · Día 1: Innovar para enseñar',
+    config: {
+      tema: 'Día 1 · Innovar para enseñar',
+      dirigido: 'Docentes de Inglés de 4.º, 5.º y 6.º · Jornada GOAL 2026',
+      enlace: 'https://padlet.com/ramondmartinezh/jornada-de-formacion-de-verano-2026-lenguas-extranjeras-ingl-s025hx30pm4g79x4xd9p',
+      agenda: [
+        { hora: '08:00', minutos: 25, titulo: 'Bienvenida, oración y Conversation Club' },
+        { hora: '08:25', minutos: 20, titulo: 'Todo niño necesita un campeón' },
+        { hora: '08:45', minutos: 20, titulo: 'Propósitos y acuerdos' },
+        { hora: '09:05', minutos: 20, titulo: 'Saberes previos del área' },
+        { hora: '09:25', minutos: 25, titulo: 'Lectura curricular' },
+        { hora: '09:50', minutos: 30, titulo: 'What is GOAL?' },
+        { hora: '10:20', minutos: 10, titulo: 'Pausa activa: Break and move' },
+        { hora: '10:30', minutos: 30, titulo: 'Galería de estrategias GOAL' },
+        { hora: '11:00', minutos: 20, titulo: 'Recursos y filtro de 5 preguntas' },
+        { hora: '11:20', minutos: 30, titulo: 'Laboratorio: rutina de 5 minutos' },
+        { hora: '11:50', minutos: 10, titulo: 'Cierre y Padlet 3-2-1' },
+      ],
+      participantes: '',
+      preguntas: [
+        "What's your name?",
+        'Where are you from?',
+        'What do you enjoy doing?',
+        'What do you teach: 4th, 5th or 6th grade?',
+        'What makes English unique in Primary?',
+        'What will you try in your class tomorrow?',
+      ].join('\n'),
+      enlaces: [
+        'Padlet de la jornada | https://padlet.com/ramondmartinezh/jornada-de-formacion-de-verano-2026-lenguas-extranjeras-ingl-s025hx30pm4g79x4xd9p',
+        'Video de Rita Pierson | https://www.youtube.com/watch?v=SFnMTHhKdkw',
+        'Música: River Flows in You | https://www.youtube.com/watch?v=fiBvOKmuWKg',
+      ].join('\n'),
+    },
+  },
+];
 
 /** Equipos del taller. Los colores van escritos completos para que Tailwind los incluya. */
 export const EQUIPOS = [
